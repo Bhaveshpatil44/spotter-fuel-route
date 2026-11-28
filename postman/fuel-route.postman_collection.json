@@ -1,0 +1,464 @@
+{
+  "info": {
+    "_postman_id": "6f0f6d3e-5d1b-4f0e-9a51-2a7d3c1f0b42",
+    "name": "Spotter Fuel Route API",
+    "description": "Fuel-stop planning along a driving route in the USA. Start the Django server first (python manage.py runserver).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Chicago, IL to Denver, CO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"route is GeoJSON\", () => pm.expect(body.route.geometry.type).to.eql(\"LineString\"));",
+                  "pm.test(\"fuel totals reconcile\", () => {",
+                  "    const s = body.summary;",
+                  "    pm.expect(s.initial_fuel_gallons + s.fuel_purchased_gallons - s.arrival_fuel_gallons).to.be.closeTo(s.fuel_consumed_gallons, 0.05);",
+                  "    const stopCost = body.fuel_stops.reduce((sum, stop) => sum + stop.cost, 0);",
+                  "    pm.expect(stopCost).to.be.closeTo(s.en_route_fuel_cost, 0.01 * Math.max(1, s.stops));",
+                  "});",
+                  "pm.test(\"stops are in route order\", () => {",
+                  "    const miles = body.fuel_stops.map((stop) => stop.route_mile);",
+                  "    pm.expect(miles).to.eql([...miles].sort((a, b) => a - b));",
+                  "});",
+                  "console.log(body.summary.stops + \" stops, $\" + body.summary.en_route_fuel_cost, \"external calls\", body.meta.external_calls, \"cached\", body.meta.cached);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "About 1,000 miles: two stops in Nebraska.",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Chicago, IL&finish=Denver, CO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Chicago, IL"
+                },
+                {
+                  "key": "finish",
+                  "value": "Denver, CO"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "New York, NY to Los Angeles, CA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"route is GeoJSON\", () => pm.expect(body.route.geometry.type).to.eql(\"LineString\"));",
+                  "pm.test(\"fuel totals reconcile\", () => {",
+                  "    const s = body.summary;",
+                  "    pm.expect(s.initial_fuel_gallons + s.fuel_purchased_gallons - s.arrival_fuel_gallons).to.be.closeTo(s.fuel_consumed_gallons, 0.05);",
+                  "    const stopCost = body.fuel_stops.reduce((sum, stop) => sum + stop.cost, 0);",
+                  "    pm.expect(stopCost).to.be.closeTo(s.en_route_fuel_cost, 0.01 * Math.max(1, s.stops));",
+                  "});",
+                  "pm.test(\"stops are in route order\", () => {",
+                  "    const miles = body.fuel_stops.map((stop) => stop.route_mile);",
+                  "    pm.expect(miles).to.eql([...miles].sort((a, b) => a - b));",
+                  "});",
+                  "console.log(body.summary.stops + \" stops, $\" + body.summary.en_route_fuel_cost, \"external calls\", body.meta.external_calls, \"cached\", body.meta.cached);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Coast to coast, about 2,800 miles.",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=New York, NY&finish=Los Angeles, CA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "New York, NY"
+                },
+                {
+                  "key": "finish",
+                  "value": "Los Angeles, CA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dallas, TX to Atlanta, GA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"route is GeoJSON\", () => pm.expect(body.route.geometry.type).to.eql(\"LineString\"));",
+                  "pm.test(\"fuel totals reconcile\", () => {",
+                  "    const s = body.summary;",
+                  "    pm.expect(s.initial_fuel_gallons + s.fuel_purchased_gallons - s.arrival_fuel_gallons).to.be.closeTo(s.fuel_consumed_gallons, 0.05);",
+                  "    const stopCost = body.fuel_stops.reduce((sum, stop) => sum + stop.cost, 0);",
+                  "    pm.expect(stopCost).to.be.closeTo(s.en_route_fuel_cost, 0.01 * Math.max(1, s.stops));",
+                  "});",
+                  "pm.test(\"stops are in route order\", () => {",
+                  "    const miles = body.fuel_stops.map((stop) => stop.route_mile);",
+                  "    pm.expect(miles).to.eql([...miles].sort((a, b) => a - b));",
+                  "});",
+                  "console.log(body.summary.stops + \" stops, $\" + body.summary.en_route_fuel_cost, \"external calls\", body.meta.external_calls, \"cached\", body.meta.cached);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Small top-ups at cheap Texas stations, then one larger stop.",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Dallas, TX&finish=Atlanta, GA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Dallas, TX"
+                },
+                {
+                  "key": "finish",
+                  "value": "Atlanta, GA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Los Angeles, CA to San Diego, CA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"route is GeoJSON\", () => pm.expect(body.route.geometry.type).to.eql(\"LineString\"));",
+                  "pm.test(\"fuel totals reconcile\", () => {",
+                  "    const s = body.summary;",
+                  "    pm.expect(s.initial_fuel_gallons + s.fuel_purchased_gallons - s.arrival_fuel_gallons).to.be.closeTo(s.fuel_consumed_gallons, 0.05);",
+                  "    const stopCost = body.fuel_stops.reduce((sum, stop) => sum + stop.cost, 0);",
+                  "    pm.expect(stopCost).to.be.closeTo(s.en_route_fuel_cost, 0.01 * Math.max(1, s.stops));",
+                  "});",
+                  "pm.test(\"stops are in route order\", () => {",
+                  "    const miles = body.fuel_stops.map((stop) => stop.route_mile);",
+                  "    pm.expect(miles).to.eql([...miles].sort((a, b) => a - b));",
+                  "});",
+                  "console.log(body.summary.stops + \" stops, $\" + body.summary.en_route_fuel_cost, \"external calls\", body.meta.external_calls, \"cached\", body.meta.cached);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Short trip: the starting tank is enough, so there are no stops.",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Los Angeles, CA&finish=San Diego, CA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Los Angeles, CA"
+                },
+                {
+                  "key": "finish",
+                  "value": "San Diego, CA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Street address to Chicago, IL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"route is GeoJSON\", () => pm.expect(body.route.geometry.type).to.eql(\"LineString\"));",
+                  "pm.test(\"fuel totals reconcile\", () => {",
+                  "    const s = body.summary;",
+                  "    pm.expect(s.initial_fuel_gallons + s.fuel_purchased_gallons - s.arrival_fuel_gallons).to.be.closeTo(s.fuel_consumed_gallons, 0.05);",
+                  "    const stopCost = body.fuel_stops.reduce((sum, stop) => sum + stop.cost, 0);",
+                  "    pm.expect(stopCost).to.be.closeTo(s.en_route_fuel_cost, 0.01 * Math.max(1, s.stops));",
+                  "});",
+                  "pm.test(\"stops are in route order\", () => {",
+                  "    const miles = body.fuel_stops.map((stop) => stop.route_mile);",
+                  "    pm.expect(miles).to.eql([...miles].sort((a, b) => a - b));",
+                  "});",
+                  "console.log(body.summary.stops + \" stops, $\" + body.summary.en_route_fuel_cost, \"external calls\", body.meta.external_calls, \"cached\", body.meta.cached);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "A free-form address is resolved with Nominatim (one geocoding call, then cached).",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=1600 Pennsylvania Ave NW, Washington, DC 20500&finish=Chicago, IL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "1600 Pennsylvania Ave NW, Washington, DC 20500"
+                },
+                {
+                  "key": "finish",
+                  "value": "Chicago, IL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Errors",
+      "item": [
+        {
+          "name": "Missing finish (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"error code is invalid_request\", () => pm.expect(pm.response.json().error.code).to.eql(\"invalid_request\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Chicago, IL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Chicago, IL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Same start and finish (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"error code is same_location\", () => pm.expect(pm.response.json().error.code).to.eql(\"same_location\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Chicago, IL&finish=Chicago, Illinois",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Chicago, IL"
+                },
+                {
+                  "key": "finish",
+                  "value": "Chicago, Illinois"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown parameter (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"error code is invalid_request\", () => pm.expect(pm.response.json().error.code).to.eql(\"invalid_request\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Chicago, IL&finish=Denver, CO&mpg=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Chicago, IL"
+                },
+                {
+                  "key": "finish",
+                  "value": "Denver, CO"
+                },
+                {
+                  "key": "mpg",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Outside the USA (422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error code is location_outside_usa\", () => pm.expect(pm.response.json().error.code).to.eql(\"location_outside_usa\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fuel-route/?start=Chicago, IL&finish=Toronto, ON",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fuel-route",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "Chicago, IL"
+                },
+                {
+                  "key": "finish",
+                  "value": "Toronto, ON"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

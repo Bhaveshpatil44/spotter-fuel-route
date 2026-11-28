@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+db.sqlite3
+.env
+.postman/
+# Postman app workspace files (the collection JSON is the shared artefact)
+postman/*
+!postman/fuel-route.postman_collection.json
